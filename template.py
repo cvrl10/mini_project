@@ -261,7 +261,7 @@ class Template:
         worksheet.write('P1', 'end_bin', hide_format)
         worksheet.write_formula('P2', '=CEILING(F2,J2)', hide_format)
 
-        worksheet.conditional_format(f'Q1:Q{end_row}', {'type': 'no_blanks',
+        worksheet.conditional_format(f'Q1:QA1048576', {'type': 'no_blanks',
                                                         'format': hide_format}
         )#this to hide the data_for_mid_calc column
 
