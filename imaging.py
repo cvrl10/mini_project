@@ -24,12 +24,11 @@ image = cv2.imread(file, cv2.IMREAD_GRAYSCALE)
 cropped = image[:-64, :]
 cv2.imwrite(file.with_stem(f'cropped_{file.stem}'), cropped)
 
-
-kernel = 5
-denoised = cv2.medianBlur(cropped, ksize=kernel)
+size = 3
+denoised = cv2.GaussianBlur(cropped, ksize=(size, size), sigmaX=0)
 cv2.imwrite(file.with_stem(f'denoised_{file.stem}'), denoised)
 
-_, final_image = cv2.threshold(denoised, 225, 255, cv2.THRESH_BINARY)
+_, final_image = cv2.threshold(denoised, 245, 255, cv2.THRESH_BINARY)
 
 cv2.imwrite(file.with_stem(f'new_{file.stem}'), final_image)
 
